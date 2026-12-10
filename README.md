@@ -1,11 +1,13 @@
 <div align="center">
-  <img src="src/main/resources/assets/usless_mobs/textures/item/king_slime_trophy.png" width="112" height="112" alt="Trophäe des King Slime aus UMR">
+  <img src=".github/assets/umr-cover.jpg" width="400" height="400" alt="UMR-Motiv mit gekröntem Schleim, Axolotl, Spinne und Oktopus">
   <h1>Useless Mobs Reworked</h1>
   <p>Übersehene Minecraft-Mobs bekommen neue Fähigkeiten und Beute. Im Deep Ocean warten Walruinen, versunkene Knochenruinen und Riesenkalmare.</p>
   <p><strong>Minecraft Java 1.20.1</strong> · <strong>Forge 47.4.16</strong> · <strong>Java 17</strong></p>
   <p>
-    <a href="https://github.com/AleksZyro/UMR-Neu/releases/tag/v1.0.0-alpha.4"><strong>Alpha 4 herunterladen</strong></a>
-    · <a href="#installieren">Installieren</a>
+    <a href="https://github.com/AleksZyro/UMR-Neu/releases/tag/v1.0.0-alpha.4"><img src=".github/assets/alpha-4-download.png" width="232" height="50" alt="Alpha 4 herunterladen"></a>
+  </p>
+  <p>
+    <a href="#installieren">Installieren</a>
     · <a href="#selbst-bauen">Selbst bauen</a>
     · <a href="https://github.com/AleksZyro/UMR-Neu/issues/new?template=bug_report.md">Fehler melden</a>
   </p>

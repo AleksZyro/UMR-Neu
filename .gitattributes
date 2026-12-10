@@ -3,3 +3,6 @@ src/main/mobs/endermite/resources/assets/usless_mobs/geo/silverfish_v06.geo.json
 src/main/mobs/endermite/resources/assets/usless_mobs/geo/silverfish_v07.geo.json text eol=lf
 src/main/mobs/endermite/resources/assets/usless_mobs/animations/silverfish_v06.animation.json text eol=lf
 src/main/mobs/endermite/resources/assets/usless_mobs/animations/silverfish_v08.animation.json text eol=lf
+
+# Declare the source language used by the mod for GitHub Linguist.
+src/**/*.java linguist-language=Java linguist-detectable=true

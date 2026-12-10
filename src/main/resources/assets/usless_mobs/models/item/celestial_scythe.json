@@ -7,140 +7,44 @@
  },
  "display": {
   "thirdperson_righthand": {
-   "rotation": [
-    0,
-    70,
-    85
-   ],
-   "translation": [
-    0,
-    4,
-    1
-   ],
-   "scale": [
-    0.8,
-    0.8,
-    0.8
-   ]
+   "rotation": [0, 70, 85],
+   "translation": [0, 4, 1],
+   "scale": [0.8, 0.8, 0.8]
   },
   "thirdperson_lefthand": {
-   "rotation": [
-    0,
-    -70,
-    -85
-   ],
-   "translation": [
-    0,
-    4,
-    1
-   ],
-   "scale": [
-    0.8,
-    0.8,
-    0.8
-   ]
+   "rotation": [0, -70, -85],
+   "translation": [0, 4, 1],
+   "scale": [0.8, 0.8, 0.8]
   },
   "firstperson_righthand": {
-   "rotation": [
-    0,
-    -20,
-    30
-   ],
-   "translation": [
-    -9,
-    3,
-    0
-   ],
-   "scale": [
-    0.28,
-    0.28,
-    0.28
-   ]
+   "rotation": [0, -20, 30],
+   "translation": [-9, 3, 0],
+   "scale": [0.28, 0.28, 0.28]
   },
   "firstperson_lefthand": {
-   "rotation": [
-    0,
-    20,
-    -30
-   ],
-   "translation": [
-    -9,
-    3,
-    0
-   ],
-   "scale": [
-    0.28,
-    0.28,
-    0.28
-   ]
+   "rotation": [0, 20, -30],
+   "translation": [-9, 3, 0],
+   "scale": [0.28, 0.28, 0.28]
   },
   "ground": {
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "translation": [
-    -2.4375,
-    -0.1562,
-    0
-   ],
-   "scale": [
-    0.375,
-    0.375,
-    0.375
-   ]
+   "rotation": [0, 0, 0],
+   "translation": [-2.4375, -0.1562, 0],
+   "scale": [0.375, 0.375, 0.375]
   },
   "fixed": {
-   "rotation": [
-    0,
-    180,
-    0
-   ],
-   "translation": [
-    2.925,
-    -2.5875,
-    0
-   ],
-   "scale": [
-    0.45,
-    0.45,
-    0.45
-   ]
+   "rotation": [0, 180, 0],
+   "translation": [2.925, -2.5875, 0],
+   "scale": [0.45, 0.45, 0.45]
   },
   "gui": {
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "translation": [
-    -3.25,
-    -2.875,
-    0
-   ],
-   "scale": [
-    0.5,
-    0.5,
-    0.5
-   ]
+   "rotation": [0, 0, 0],
+   "translation": [-3.25, -2.875, 0],
+   "scale": [0.5, 0.5, 0.5]
   },
   "head": {
-   "rotation": [
-    0,
-    0,
-    0
-   ],
-   "translation": [
-    0,
-    0,
-    0
-   ],
-   "scale": [
-    0,
-    0,
-    0
-   ]
+   "rotation": [0, 0, 0],
+   "translation": [0, 0, 0],
+   "scale": [0, 0, 0]
   }
  }
 }

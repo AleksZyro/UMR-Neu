@@ -9,7 +9,7 @@ plugins {
 group = mod_group_id
 version = mod_version
 
-// Two editions from one source tree, same mod id (worlds stay compatible):
+// Two editions from one source tree with the same mod id:
 //   complete (default): everything, incl. UMR Repath (bosses, paths, endgame gear)  -> build/libs/usless_mobs-<version>.jar
 //   core (-Pumr_edition=core): only the reworked mobs and Deep Ocean               -> build-core/libs/usless_mobs-core-<version>.jar
 // Players install exactly one of the two jars.
@@ -100,7 +100,7 @@ minecraft {
     runs {
         // applies to all the run configs below
         configureEach {
-            workingDirectory project.file('run')
+            workingDirectory project.file(umrCore ? 'run-core' : 'run')
 
             // Recommended logging data for a userdev environment
             // The markers can be added/remove as needed separated by commas.
@@ -119,7 +119,7 @@ minecraft {
             // Enables refMap remapping using the SRG->MCP conversion output so mixins
             // resolve correctly under our 'official' mappings.
             property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            property 'mixin.env.refMapRemappingFile', layout.buildDirectory.file('createSrgToMcp/output.srg').get().asFile.absolutePath
 
             mods {
                 "${mod_id}" {

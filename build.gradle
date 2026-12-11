@@ -283,6 +283,57 @@ tasks.named('jar', Jar).configure {
     finalizedBy 'reobfJar'
 }
 
+def umrArchive = tasks.named('jar', Jar).flatMap { it.archiveFile }
+def releaseLicense = rootProject.file('LICENSE')
+def releaseVersion = version.toString()
+
+def verifyUmrJar = tasks.register('verifyUmrJar') {
+    group = 'verification'
+    description = 'Verifies the contents of the selected UMR release JAR.'
+    dependsOn 'reobfJar'
+    inputs.file(umrArchive)
+    inputs.file(releaseLicense)
+    inputs.property('edition', umrEdition)
+    inputs.property('version', releaseVersion)
+
+    doLast {
+        def archive = umrArchive.get().asFile
+        new java.util.jar.JarFile(archive).withCloseable { jar ->
+            def names = Collections.list(jar.entries()).collect { it.name }
+            def required = ['LICENSE', 'META-INF/mods.toml', 'pack.mcmeta',
+                            'usless_mobs.mixins.json', 'usless_mobs.refmap.json']
+            def missing = required - names
+            if (missing) {
+                throw new GradleException(archive.name + ' is missing required files: ' + missing.join(', '))
+            }
+            if (names.size() != names.toSet().size()) {
+                throw new GradleException(archive.name + ' contains duplicate archive paths.')
+            }
+            if (!umrCore && !names.contains('repath/pack.mcmeta')) {
+                throw new GradleException(archive.name + ' is missing the Complete edition Repath data pack.')
+            }
+            if (umrCore && names.any { it.startsWith('repath/') }) {
+                throw new GradleException(archive.name + ' (Core) contains files from the Repath data pack.')
+            }
+            def manifest = jar.manifest?.mainAttributes
+            def configs = manifest?.getValue('MixinConfigs')?.tokenize(',')*.trim()
+            if (manifest?.getValue('Implementation-Version') != releaseVersion ||
+                    !configs?.contains('usless_mobs.mixins.json')) {
+                throw new GradleException(archive.name + ' has the wrong version or is missing its Mixin manifest configuration.')
+            }
+            def packedLicense = jar.getInputStream(jar.getJarEntry('LICENSE')).withCloseable { it.bytes }
+            if (!Arrays.equals(releaseLicense.bytes, packedLicense)) {
+                throw new GradleException(archive.name + ' does not contain the project LICENSE verbatim.')
+            }
+        }
+        logger.lifecycle('Verified UMR ' + umrEdition + ' JAR: ' + archive.name)
+    }
+}
+
+tasks.named('check').configure {
+    dependsOn verifyUmrJar
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
     dependsOn generateUmrEdition

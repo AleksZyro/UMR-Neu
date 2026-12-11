@@ -13,6 +13,8 @@ Unter Linux und macOS verwendest du `./gradlew` mit denselben Argumenten. Wenn d
 
 Prüfe beide Ausgaben, wenn du geteilten Java-Code, Ressourcen oder den Gradle-Build veränderst. Die erzeugten JARs stehen unter [Selbst bauen](README.md#selbst-bauen).
 
+Beim Build läuft automatisch `verifyUmrJar`. Die Prüfung kontrolliert die Lizenz, Forge- und Mixin-Dateien sowie die Repath-Paketierung der gewählten Ausgabe.
+
 ## Im Spiel prüfen
 
 ```powershell

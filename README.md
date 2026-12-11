@@ -9,6 +9,7 @@
   <p>
     <a href="#installieren">Installieren</a>
     · <a href="#selbst-bauen">Selbst bauen</a>
+    · <a href="CONTRIBUTING.md">Mitwirken</a>
     · <a href="https://github.com/AleksZyro/UMR-Neu/issues/new?template=bug_report.md">Fehler melden</a>
   </p>
 </div>

@@ -9,6 +9,7 @@ assignees: ''
 ### Umgebung
 
 - UMR-Ausgabe und JAR-Version (Complete oder Core)
+- UMR Repath aktiv? (bei Complete)
 - Minecraft- und Forge-Version
 - Einzelspieler oder Server
 - Weitere Mods, falls relevant
